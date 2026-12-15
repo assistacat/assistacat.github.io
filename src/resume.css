@@ -33,3 +33,12 @@
  .resume-facts p, .resume-facts dl { font-size: 14px; }
  .resume-page .sidebar nav { justify-content: flex-start; gap: 24px !important; }
 }
+.resume-heading .resume-availability { max-width: 62ch; color: #355942; font-size: 13px; margin-top: 10px; }
+.resume-projects { margin-top: 30px; }
+.resume-project { margin-bottom: 21px; }
+.resume-project h3 a { text-decoration: underline; text-decoration-color: #aab69e; text-underline-offset: 4px; }
+.resume-project h3 a:hover { text-decoration-color: #355942; }
+.resume-project p { font-size: 13px; line-height: 1.65; margin: 7px 0; }
+.resume-project .resume-project-tools { color: #52654c; font-size: 12px; }
+.resume-all-projects { display: inline-block; font-size: 13px; padding-block: 10px; border-bottom: 1px solid var(--line); }
+@media(max-width:650px) { .resume-project p { font-size: 14px; } }
