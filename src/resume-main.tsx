@@ -4,7 +4,7 @@ import './resume-base.css';
 import './resume.css';
 
 const roles = [
-  { company: 'Yanmar Asia', role: 'Business Process Automation Intern', date: 'Nov 2026 – Present', points: [
+  { company: 'Yanmar Asia', role: 'Business Process Automation Intern', date: 'Nov 2026 – Feb 2027', points: [
     'Built a Microsoft Power Platform workflow for contract intake, review and signing, with centralised files, notifications and status updates.',
     'Created a Power Apps dashboard for General Administration to request missing information, review department replies, route agreements to legal counsel and prepare signing packages for the Managing Director.',
   ] },
