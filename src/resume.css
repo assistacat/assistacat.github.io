@@ -1,0 +1,35 @@
+.resume-page { max-width: 1200px; }
+.resume-heading { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 38px 0 28px; }
+.field.resume-page h1 { font-size: clamp(42px, 5vw, 60px); line-height: 1.05; }
+.resume-heading p { font-size: 14px; margin: 12px 0 0; }
+.resume-contact { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 18px; max-width: 270px; font-size: 13px; }
+.resume-contact a { padding: 5px 0; text-underline-offset: 5px; }
+.resume-contact a:first-child { flex-basis: 100%; text-align: right; }
+.resume-columns { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(230px, 1fr); gap: 46px; padding-bottom: 25px; }
+.resume-columns section { border-top: 1px solid var(--line); padding-top: 20px; }
+.field.resume-page h2 { font-size: 29px; margin: 0 0 20px; }
+.resume-role { margin-bottom: 23px; }
+.resume-role:last-child { margin-bottom: 0; }
+.resume-role-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.field.resume-page h3 { font: 600 15px/1.5 'DM Sans', sans-serif; letter-spacing: 0; margin: 0; }
+.resume-role-heading > span { flex: none; font-size: 12px; color: #52654c; font-variant-numeric: tabular-nums; }
+.resume-role-name { font-size: 13px; margin: 3px 0 8px; color: #52654c; }
+.resume-role ul { padding-left: 17px; margin: 0; font-size: 13px; line-height: 1.65; }
+.resume-role li { padding-left: 3px; margin-bottom: 6px; }
+.resume-facts section { margin-bottom: 24px; }
+.resume-facts p, .resume-facts dl { font-size: 13px; line-height: 1.7; margin: 5px 0; }
+.resume-facts dt { font-weight: 600; margin-top: 12px; }
+.resume-facts dd { margin: 2px 0 0; }
+.resume-muted { color: #52654c; }
+.resume-page footer { justify-content: space-between; }
+.resume-page a:hover { text-decoration: underline; }
+@media(max-width: 760px) { .resume-columns { gap: 28px; grid-template-columns: minmax(0,1.5fr) minmax(200px,1fr); } .resume-role-heading { display: block; } }
+@media(max-width: 650px) {
+ .resume-heading { align-items: flex-start; flex-direction: column; gap: 14px; padding: 30px 0; }
+ .resume-contact { justify-content: flex-start; max-width: none; }
+ .resume-contact a:first-child { flex-basis: auto; text-align: left; }
+ .resume-columns { grid-template-columns: 1fr; gap: 30px; }
+ .resume-role ul { font-size: 14px; }
+ .resume-facts p, .resume-facts dl { font-size: 14px; }
+ .resume-page .sidebar nav { justify-content: flex-start; gap: 24px !important; }
+}

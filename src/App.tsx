@@ -235,7 +235,7 @@ export default function Home() {
     <header className="nav">
       <a className="brand" href="#top" aria-label="Ethan Ong, home"><span className="brand-mark">EO</span><span>ETHAN ONG<small>BUSINESS ANALYTICS</small></span></a>
       <nav className="nav-links" aria-label="Primary navigation"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#japan">Japan</a><a href="#about">About</a></nav>
-      <a className="resume-pill" href="/Ethan_Ong_CV.pdf" target="_blank" rel="noreferrer">Résumé <span>↗</span></a>
+      <a className="resume-pill" href="/resume/" target="_blank" rel="noreferrer">Résumé <span>↗</span></a>
     </header>
 
     <main id="main" tabIndex={-1}>
@@ -291,7 +291,7 @@ export default function Home() {
 
       <section className="experience section-pad" id="experience" aria-labelledby="experience-title"><div className="experience-heading"><p className="eyebrow"><Medal>04</Medal> INTERNSHIPS &amp; TEACHING</p><h2 id="experience-title">Experience</h2></div><div className="experience-list">{experience.map(([year, company, role], index) => <article key={company}><span className="experience-year">{year}</span><h3>{company}</h3><p>{role}</p><Medal>{`0${index + 1}`}</Medal></article>)}</div></section>
 
-      <footer className="contact section-pad" id="contact"><div><p className="eyebrow"><Medal>05</Medal> CONTACT</p><h2>Say hello</h2><p className="contact-summary">Looking for someone to work on an analytics problem? You can reach me here.</p><a className="button contact-button" href="mailto:ethanong@u.nus.edu">Email Ethan <span>↗</span></a></div><div className="contact-links"><a href="https://www.linkedin.com/in/ethanjohnong" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a><a href="https://github.com/assistacat" target="_blank" rel="noreferrer">GitHub <span>↗</span></a><a href="/Ethan_Ong_CV.pdf" target="_blank" rel="noreferrer">Résumé <span>↗</span></a><p>ETHAN ONG · SINGAPORE · 2026</p></div></footer>
+      <footer className="contact section-pad" id="contact"><div><p className="eyebrow"><Medal>05</Medal> CONTACT</p><h2>Say hello</h2><p className="contact-summary">Looking for someone to work on an analytics problem? You can reach me here.</p><a className="button contact-button" href="mailto:ethanong@u.nus.edu">Email Ethan <span>↗</span></a></div><div className="contact-links"><a href="https://www.linkedin.com/in/ethanjohnong" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a><a href="https://github.com/assistacat" target="_blank" rel="noreferrer">GitHub <span>↗</span></a><a href="/resume/" target="_blank" rel="noreferrer">Résumé <span>↗</span></a><p>ETHAN ONG · SINGAPORE · 2026</p></div></footer>
     </main>
   </>;
 }
