@@ -1,0 +1,318 @@
+.japan { background: #f1f5e9; }
+.japan h2 { font: 800 clamp(36px, 5vw, 68px)/1.05 var(--display); margin: 0; }
+.japan-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr); gap: 24px; align-items: start; }
+.japan-grid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; }
+.japan button { color: inherit; cursor: pointer; }
+.japan-grid button { background: #fffdf7; border: 1px solid #7d9987; border-radius: 6px; padding: 3px 1px; min-height: 44px; overflow-wrap: anywhere; font: 700 clamp(9px, .85vw, 13px) var(--display); }
+.japan-grid button span { display: block; }
+.japan-grid button[data-density="1"] { background: #c9e9d2; }
+.japan-grid button[data-density="2"] { background: #94d2aa; }
+.japan-grid button[data-density="3"] { background: #246347; color: white; }
+.japan-grid button[aria-pressed="true"] { outline: 2px solid #a74726; outline-offset: -2px; }
+.japan-grid button:focus-visible { outline: 3px solid #a74726; outline-offset: 1px; z-index: 1; }
+.japan-results { background: #fffdf7; border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+.japan-results label, .japan-results small { display: block; }
+.japan-results label + label { margin-top: 10px; }
+.japan-results select, .japan-results input[type="search"] { width: 100%; min-height: 44px; border: 1px solid #7d9987; border-radius: 6px; padding: 7px; font: inherit; }
+.japan-results ul, .japan-photos { padding: 0; list-style: none; }
+.japan-results li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.japan-results a { text-decoration: underline; }
+.japan-photos { display: flex; flex-wrap: wrap; gap: 12px; }
+.japan-photos figure { margin: 0; }
+.japan-photos img { width: min(220px, 100%); border-radius: 12px; }
+@media (max-width: 780px) { .japan-layout { grid-template-columns: 1fr; } }
+@media (max-width: 380px) { .nav-links a { font-size: 11px; padding-inline: 1px; } }
+
+.japan-atlas {
+  background: #e1eef0;
+  border: 1px solid #adcbcd;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.japan-atlas svg { display: block; width: 100%; max-height: 660px; }
+.japan-atlas svg text {
+  fill: #466b73;
+  font: 500 11px var(--mono);
+  letter-spacing: .1em;
+  pointer-events: none;
+}
+.japan-inset { fill: #edf6f6; stroke: #9fbdc0; stroke-dasharray: 4 4; }
+.japan-atlas path {
+  fill: #fdfbf0;
+  fill-rule: evenodd;
+  stroke: #557d71;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+.japan-atlas [data-density="1"] { fill: #c9e9d2; background: #c9e9d2; }
+.japan-atlas [data-density="2"] { fill: #94d2aa; background: #94d2aa; }
+.japan-atlas [data-density="3"] { fill: #246347; background: #246347; color: white; }
+.japan-atlas path:hover, .japan-atlas path:focus-visible, .japan-atlas path[aria-pressed="true"] {
+  fill: #ffca87;
+  stroke: #704121;
+  stroke-width: 2;
+  outline: none;
+}
+.japan-map-key { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 0 16px 8px; font-size: 12px; }
+.japan-map-key [data-density] { border: 1px solid #8cac9c; border-radius: 5px; padding: 2px 6px; }
+.japan-map-key [data-density="0"] { background: #fdfbf0; }
+.japan-atlas > a { display: inline-block; margin: 0 16px 12px; font-size: 11px; text-decoration: underline; }
+
+.japan-atlas { position: relative; }
+.japan-atlas svg { aspect-ratio: 620 / 640; touch-action: none; cursor: grab; }
+.japan-atlas svg:active { cursor: grabbing; }
+.japan-map-controls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  display: flex;
+  gap: 5px;
+}
+.japan-map-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid #557d71;
+  border-radius: 8px;
+  background: #fffdf7;
+  font: 700 13px var(--display);
+}
+.japan-map-controls button:active { transform: translateY(1px); }
+.japan-map-controls button:disabled { opacity: .5; cursor: default; }
+
+.japan-location {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  max-width: calc(100% - 185px);
+  padding: 8px 10px;
+  background: #fffdf7;
+  border: 1px solid #557d71;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.japan-place-photo summary { cursor: pointer; width: fit-content; }
+.japan-place-photo img { display: block; width: 100%; max-height: 180px; object-fit: cover; border-radius: 8px; }
+@media (hover: hover) {
+  .japan-place:hover .japan-place-photo:not([open])::details-content,
+  .japan-place:focus-within .japan-place-photo:not([open])::details-content {
+    content-visibility: visible;
+  }
+}
+
+.japan-scenic-preview { margin-top: 6px; }
+.japan-scenic-preview button {
+  min-height: 44px;
+  text-align: left;
+  border: 1px solid #adcbcd;
+  border-radius: 8px;
+  background: #edf6f6;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 13px;
+}
+.japan-scenic-preview figure { margin: 8px 0 4px; }
+.japan-scenic-preview img { display: block; width: 100%; max-width: 330px; border-radius: 8px; }
+.japan-scenic-preview figcaption { margin-top: 4px; font-size: 12px; }
+
+.japan-scenic-preview figcaption summary {
+  width: fit-content;
+  color: var(--deep);
+  cursor: pointer;
+}
+
+.japan-layout { grid-template-columns: minmax(0, 2.3fr) minmax(230px, 1fr); }
+.japan-highlights { padding-top: 16px; min-width: 0; }
+.japan-highlights label { display: block; font-size: 13px; font-weight: 700; }
+.japan-highlights select { min-height: 44px; width: 100%; padding: 0 10px; margin: 5px 0 18px; background: #fffdf7; border: 1px solid #7d9987; border-radius: 8px; font: inherit; color: inherit; }
+.japan-highlights h3 { margin: 0 0 12px; font: 800 23px var(--display); }
+.japan-highlight { background: #fffdf7; border: 1px solid #b8cbbe; border-radius: 14px; margin-bottom: 10px; padding: 12px 14px; }
+.japan-highlight small { color: #496456; }
+.japan-highlight h4 { margin: 2px 0 0; font: 800 17px var(--display); }
+.japan-highlight a:hover { text-decoration: underline; }
+.japan-atlas path { transition: fill 160ms ease, stroke 160ms ease; }
+@media (max-width: 780px) { .japan-layout { grid-template-columns: 1fr; gap: 12px; } }
+
+.japan-highlight .japan-scenic-preview { margin-top: 0; }
+.japan-scenic-preview h4 button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  min-height: 0;
+  font: inherit;
+  color: inherit;
+}
+.japan-scenic-preview h4 button:hover { text-decoration: underline; }
+@media (pointer: coarse) {
+  .japan-scenic-preview h4 button { min-height: 44px; }
+}
+
+.japan-next-highlights {
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  border: 1px solid #7d9987;
+  background: #fffdf7;
+  font: inherit;
+  font-weight: 700;
+}
+.japan-next-highlights:hover { background: #e1eee4; }
+
+.japan-atlas .japan-prefecture-labels {
+  pointer-events: none;
+}
+.japan-atlas .japan-prefecture-labels text {
+  fill: #203e35;
+  stroke: #fffdf4;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font: 800 15px var(--display);
+  letter-spacing: 0;
+}
+.japan-atlas .japan-prefecture-labels .is-selected {
+  fill: #713b22;
+  font-size: 18px;
+  stroke-width: 5px;
+}
+
+/* Japan atlas */
+.japan {
+  background: #eef2e7;
+  border-block: 1px solid #d5e0d1;
+}
+.japan-heading, .japan-layout {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+.japan-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+.japan-heading p { margin: 12px 0 0; color: #4a6256; max-width: 52ch; }
+.japan-atlas-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 70px;
+  aspect-ratio: 1;
+  border-radius: 24px;
+  background: #f8dc84;
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 23px;
+  font-weight: 800;
+}
+.japan-layout {
+  grid-template-columns: minmax(0, 1.85fr) minmax(245px, 1fr);
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid #809b8a;
+  border-radius: 23px;
+  background: #faf8ee;
+  box-shadow: 4px 5px 0 #263831;
+}
+.japan-map-panel { min-width: 0; }
+.japan-atlas {
+  border: 0;
+  border-radius: 0;
+  background-color: #dcebee;
+  background-image: linear-gradient(#446c7412 1px, transparent 1px), linear-gradient(90deg, #446c7412 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.japan-atlas svg { max-height: 590px; }
+.japan-atlas .japan-inset { fill: #edf5f1; stroke: #608381; }
+.japan-atlas path[aria-pressed="true"] { fill: #f5ce73; stroke: #7f451f; stroke-width: 2.5; }
+.japan-atlas path:focus-visible { stroke: #7f451f; stroke-width: 3; }
+.japan-compass {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 52px;
+  border: 1px solid #829f9c;
+  border-radius: 16px;
+  background: #f8faf0;
+  color: #205c47;
+  pointer-events: none;
+}
+.japan-compass span { font: 700 10px var(--mono); align-self: end; }
+.japan-compass b { font-size: 25px; line-height: 1; }
+.japan-map-controls { top: 16px; right: 16px; gap: 6px; }
+.japan-map-controls button { box-shadow: 0 2px 0 #557d71; }
+.japan-map-controls button:not(:disabled):hover { background: #f8dc84; }
+.japan-map-footer {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 12px;
+  background: #edf4ef;
+  padding: 10px 16px;
+  border-top: 1px solid #a7c1b5;
+  font-size: 12px;
+  color: #38594b;
+}
+.japan-map-footer p { margin: 0; }
+.japan-map-footer a { text-decoration: underline; }
+.japan-highlights {
+  align-self: stretch;
+  border-left: 1px solid #a7b9a9;
+  padding: clamp(18px, 2.8vw, 32px);
+}
+.japan-panel-heading { margin-bottom: 18px; }
+.japan-panel-heading h3 { margin: 0; font-size: clamp(23px, 2.65vw, 36px); letter-spacing: -.055em; }
+.japan-panel-heading p { margin: 4px 0 0; color: #4a6256; font-size: 13px; }
+.japan-highlight { border-color: #c4d1bd; background: #fffef9; }
+.japan-highlight:hover, .japan-highlight:focus-within { border-color: #5d866e; background: #f5faef; }
+.japan-spot-meta { display: flex; align-items: center; justify-content: space-between; }
+.japan-photo-marker {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border: 1px solid #5d623c;
+  border-radius: 50%;
+  background: #f6d678;
+}
+@media (max-width: 780px) {
+  .japan-layout { grid-template-columns: 1fr; }
+  .japan-highlights { border-left: 0; border-top: 1px solid #a7b9a9; }
+}
+@media (max-width: 420px) {
+  .japan-atlas-mark { width: 52px; border-radius: 16px; font-size: 18px; }
+  .japan-compass { left: 10px; top: 10px; }
+  .japan-map-controls { top: 10px; right: 10px; }
+}
+
+/* Atlas pages use the journal’s paper, type and quiet controls. */
+.field .japan { padding: 42px 0 50px; background: transparent; border: 0; }
+.field .japan h2 { font: 400 34px/1.1 'Newsreader', serif; letter-spacing: -.035em; }
+.field .japan-heading p { font-size: 14px; }
+.field .japan-atlas-mark { background: transparent; border: 0; border-radius: 0; box-shadow: none; width: auto; font: 400 32px serif; color: #60725a; }
+.field .japan-layout { border-radius: 0; box-shadow: none; border: 1px solid #b2bdab; grid-template-columns: minmax(0,1.7fr) minmax(250px,1fr); background: #f8f7ef; }
+.field .japan-atlas { background-color: #dce9e7; background-image: none; }
+.field .japan-compass { border: 0; border-radius: 0; background: transparent; }
+.field .japan-map-controls button { border-radius: 3px; box-shadow: none; font-weight: 500; }
+.field .japan-map-footer { background: #e8eee2; font-size: 11px; }
+.field .japan-highlights { padding: 25px; }
+.field .japan-panel-heading h3 { font: 400 29px/1.15 'Newsreader',serif; letter-spacing: -.03em; }
+.field .japan-highlights select { border-radius: 3px; font-size: 13px; }
+.field .japan-highlight { padding: 15px 0; margin: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
+.field .japan-highlight:hover, .field .japan-highlight:focus-within { background: transparent; }
+.field .japan-highlight h4 { font: 500 16px/1.5 'DM Sans',sans-serif; }
+.field .japan-highlight h4 a { display: block; padding: 6px 0; }
+.field .japan-next-highlights { border-radius: 3px; font-weight: 500; margin-top: 20px; }
+.field .japan-scenic-preview img { border-radius: 0; }
+.field .japan-scenic-preview details { border: 0; margin: 0; }
+.field .japan-scenic-preview summary { padding: 6px 0; font-size: 11px; }
+@media (max-width: 780px) { .field .japan-layout { grid-template-columns: 1fr; } .field .japan-highlights { border-left: 0; padding: 20px; } }
+@media (max-width: 420px) { .field .japan-atlas .japan-prefecture-labels text { font-size: 20px; stroke-width: 5px; } .field .japan-atlas .japan-prefecture-labels .is-selected { font-size: 24px; } }

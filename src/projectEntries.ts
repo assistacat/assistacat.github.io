@@ -1,0 +1,50 @@
+export const projectEntries = [
+  {
+    name: 'StudySpot',
+    title: 'Find a quiet spot before walking across campus.',
+    description: 'A campus map with live noise and crowd reports from students. Search study spaces, filter by noise level, and check recent updates.',
+    skills: 'Vue 3 · Firebase Firestore · Leaflet',
+    url: 'https://github.com/BT3103AppDev1/L1_Group_19',
+    caption: 'StudySpot · Screenshot from the running app',
+  },
+  {
+    name: 'Personalised search',
+    title: 'Same search. A different order.',
+    description: 'Product rankings that use search terms, product details and shopper history. The project evaluated ranking quality across 20,000 shoppers.',
+    skills: 'Recommender systems · Feature engineering · Ranking evaluation',
+    caption: 'Illustrative ranking · Switch shopper to reorder the results',
+  },
+  {
+    name: 'Preferences & choices',
+    title: 'What people say, and who they choose.',
+    description: 'An analysis of speed-dating records comparing stated preferences with actual choices. Fixed-effects models and a gradient-boosting cross-check test the relationship.',
+    skills: 'Python · Fixed-effects models · scikit-learn',
+    url: 'https://github.com/KTAP8/BrainOverLooksBT4211',
+    caption: 'Study design · Two sources of evidence about preferences',
+  },
+  {
+    name: 'Company peers',
+    title: 'Find the right companies to compare.',
+    description: 'Upload company data, group similar businesses with K-means, and compare them with their peers. PCA views and radar charts help explore the results.',
+    skills: 'Python · Streamlit · scikit-learn · Plotly',
+    url: 'https://github.com/wk142003/rowlet-regression',
+    caption: 'Simplified pipeline · Grouping followed by peer comparison',
+  },
+  {
+    name: 'FreddyFazbytes',
+    title: 'Which reviews need a closer look?',
+    description: 'A Python pipeline for cleaning Google Maps reviews, testing LLM moderation prompts, and evaluating predictions against labelled examples.',
+    skills: 'Python · Prompt engineering · Model evaluation',
+    url: 'https://github.com/assistacat/FreddyFazbytes',
+    caption: 'Illustrative moderation flow · A preset example, not a live AI model',
+  },
+  {
+    name: 'TrekSavvy',
+    title: 'Saved places become a trip.',
+    description: 'Find places on a map, save pins, and arrange them into an itinerary. Export saved locations for use in other mapping tools.',
+    skills: 'React · Flask · Mapping',
+    url: 'https://github.com/assistacat/treksavvy',
+    caption: 'Illustrative itinerary · Add places in the order you want to visit',
+  },
+];
+

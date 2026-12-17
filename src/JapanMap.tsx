@@ -93,7 +93,7 @@ function visiblePrefectureLabels(transform: typeof zoomIdentity, selected: strin
   return visible;
 }
 
-export default function JapanMap() {
+export default function JapanMap({ sectionId = 'japan' }: { sectionId?: string }) {
   const [prefecture, select] = useState('');
   const [highlightPage, setHighlightPage] = useState(0);
   const [transform, setTransform] = useState(zoomIdentity);
@@ -161,7 +161,7 @@ export default function JapanMap() {
     ;
   const visibleHighlights = highlights.slice(highlightPage * 4, highlightPage * 4 + 4);
   const featured = places.filter(place => place.visited && place.photo).slice(0, 5);
-  return <section className="japan section-pad" id="japan" aria-labelledby="japan-title">
+  return <section className="japan section-pad" id={sectionId} aria-labelledby="japan-title">
     <header className="japan-heading">
       <div>
         <h2 id="japan-title">Explore Japan</h2>
